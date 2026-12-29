@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>MedOS Setup Center</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#setup">Skip to setup</a>
+  <header class="site-header">
+    <div class="brand" aria-label="MedOS Setup Center">
+      <span class="brand-mark" aria-hidden="true">M+</span>
+      <span>
+        <strong>MedOS</strong>
+        <small>Setup Center</small>
+      </span>
+    </div>
+    <p class="offline-badge"><span aria-hidden="true">●</span> Offline-ready</p>
+  </header>
+
+  <main id="setup" tabindex="-1">
+    <section class="hero" aria-labelledby="welcome-title">
+      <p class="eyebrow">One drive. Any supported device.</p>
+      <h1 id="welcome-title">Let’s get MedOS ready</h1>
+      <p class="lede">Choose what you need. Your existing MedOS data and settings will be preserved.</p>
+      <dl class="facts" aria-label="Detected setup information">
+        <div><dt>Computer</dt><dd id="detected-platform">Checking…</dd></div>
+        <div><dt>Release</dt><dd id="detected-release">On this SSD</dd></div>
+        <div><dt>Network</dt><dd>Not required</dd></div>
+      </dl>
+    </section>
+
+    <form id="setup-form" novalidate>
+      <section class="panel" aria-labelledby="device-title">
+        <div class="step-heading"><span>1</span><div><h2 id="device-title">What would you like to do?</h2><p>Pick one. You can return here later.</p></div></div>
+        <fieldset id="device" class="choice-grid">
+          <legend class="visually-hidden">Device or recovery task</legend>
+          <label class="choice-card">
+            <input type="radio" name="device" value="desktop" checked>
+            <span class="choice-icon" aria-hidden="true">▣</span>
+            <strong>Install on this computer</strong>
+            <small>Windows or Mac, with everything needed to run offline.</small>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="device" value="android">
+            <span class="choice-icon" aria-hidden="true">▯</span>
+            <strong>Set up Android</strong>
+            <small>Copy the signed app and optional data kit to a phone.</small>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="device" value="repair">
+            <span class="choice-icon" aria-hidden="true">↻</span>
+            <strong>Repair MedOS</strong>
+            <small>Check an existing install and safely restore damaged files.</small>
+          </label>
+          <label class="choice-card">
+            <input type="radio" name="device" value="verify">
+            <span class="choice-icon" aria-hidden="true">✓</span>
+            <strong>Verify this SSD</strong>
+            <small>Run the optional full SSD check separately from installation.</small>
+          </label>
+        </fieldset>
+      </section>
+
+      <section class="panel" id="mode-panel" aria-labelledby="mode-title">
+        <div class="step-heading"><span>2</span><div><h2 id="mode-title">Choose how MedOS is installed</h2><p>Full local is recommended for most people.</p></div></div>
+        <fieldset id="mode" class="mode-layout">
+          <legend class="visually-hidden">Installation mode</legend>
+          <label class="choice-card recommended">
+            <span class="recommendation">Recommended</span>
+            <input type="radio" name="mode" value="full" checked>
+            <strong>Full local</strong>
+            <small>Installs the app, all medical books, search databases, and required components. MedOS keeps working after the SSD is unplugged.</small>
+          </label>
+          <details id="advanced-options" class="advanced-options">
+            <summary>Advanced installation choices</summary>
+            <div class="choice-grid modes">
+              <label class="choice-card">
+                <input type="radio" name="mode" value="space-saving">
+                <strong>Space-saving</strong>
+                <small>The app is local; larger medical data stays on this SSD.</small>
+              </label>
+              <label class="choice-card">
+                <input type="radio" name="mode" value="portable">
+                <strong>Use MedOS from this folder</strong>
+                <small>Portable mode. No medical data will be copied; Setup prepares only small user state and one MedOS shortcut.</small>
+              </label>
+            </div>
+          </details>
+        </fieldset>
+      </section>
+
+      <section class="panel" id="destination-panel" aria-labelledby="destination-title">
+        <div class="step-heading"><span>3</span><div><h2 id="destination-title">Choose the location</h2><p>The recommended per-user location does not need administrator access.</p></div></div>
+        <label for="destination">Install or existing MedOS folder</label>
+        <div class="destination-row">
+          <input id="destination" name="destination" type="text" autocomplete="off" spellcheck="false" aria-describedby="destination-help" required>
+          <button id="use-recommended" type="button" class="secondary">Use recommended</button>
+        </div>
+        <p id="destination-help" class="help">Enter a full folder path. Setup refuses system roots, your home folder, and unrelated non-empty folders.</p>
+        <div class="preservation-note"><span aria-hidden="true">◆</span><p><strong>Your work stays yours.</strong> Existing patient data, imported content, settings, and private keys are not deleted.</p></div>
+      </section>
+
+      <section class="panel submit-panel" aria-labelledby="start-title">
+        <div>
+          <h2 id="start-title">Ready when you are</h2>
+          <p id="action-help">One press continues through preparation, installation, verification, startup, and launch. The SSD can be removed when setup is complete.</p>
+        </div>
+        <div class="actions">
+          <button id="start-install" type="submit" aria-describedby="action-help" disabled>Start MedOS setup</button>
+        </div>
+      </section>
+    </form>
+
+    <section class="panel" id="progress-panel" aria-labelledby="progress-title" hidden>
+      <div class="step-heading"><span>4</span><div><h2 id="progress-title">Setup progress</h2><p id="phase">Preparing MedOS</p></div></div>
+      <progress id="progress" max="100" value="0">0%</progress>
+      <div class="progress-summary">
+        <p><strong id="progress-percent">0%</strong><span id="bytes">0 B of 0 B</span></p>
+        <p><span>Speed</span><strong id="speed">Calculating…</strong></p>
+        <p><span>Time left</span><strong id="eta">Calculating…</strong></p>
+      </div>
+      <p id="status-message" class="status-message">Preparing the installation plan…</p>
+      <p id="heartbeat" class="heartbeat"><span id="heartbeat-pulse" class="heartbeat-pulse" aria-hidden="true"></span><span id="heartbeat-text">Connecting to the local setup service…</span></p>
+      <div class="actions compact">
+        <button id="pause" type="button" class="secondary">Pause</button>
+        <button id="resume" type="button" class="secondary" disabled>Resume</button>
+        <button id="cancel" type="button" class="danger">Cancel safely</button>
+      </div>
+    </section>
+
+    <section class="panel" id="result-panel" aria-labelledby="result-title" hidden>
+      <div class="step-heading complete"><span aria-hidden="true">✓</span><div><h2 id="result-title">MedOS is ready</h2><p id="result-summary">Setup and verification completed.</p></div></div>
+      <dl class="result-list">
+        <div><dt>Installed at</dt><dd id="result-target">—</dd></div>
+        <div><dt>Medical data</dt><dd id="result-data">Preserved</dd></div>
+        <div><dt>Health check</dt><dd id="result-health">Verified</dd></div>
+      </dl>
+      <div id="failure-details" class="failure-details" hidden>
+        <p id="failure-summary" class="failure-summary"></p>
+        <p id="failure-actions" class="help"></p>
+      </div>
+      <div class="actions">
+        <button id="open-medos" type="button">Open MedOS</button>
+        <button id="repair" type="button" class="secondary">Repair</button>
+        <button id="diagnostics" type="button" class="secondary">Save diagnostics</button>
+      </div>
+      <p id="diagnostic-location" class="help"></p>
+    </section>
+
+    <div id="status-announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="error-announcer" class="visually-hidden" role="alert" aria-live="assertive" aria-atomic="true"></div>
+  </main>
+
+  <footer><p>MedOS Setup works locally from this SSD. It does not upload your files.</p></footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+# Curated dosing overlay schema.
+#
+# Overlay rows are intended to override parsed rows during a future reviewed
+# build step. The current extractor creates the safety-scored parsed baseline
+# for every medication; reviewed overlays should be added incrementally.
+drug:
+  rxcui: "string"
+  generic_name: "string"
+  review_status: "reviewed"
+indications:
+  - text: "Acute otitis media"
+    rank: 1
+dosing_rules:
+  - indication: "Acute otitis media"
+    population: "pediatric"
+    route: "PO"
+    dose_form: "capsule"
+    mg_per_kg_low: 80
+    mg_per_kg_high: 90
+    dose_basis: "per_day"
+    divisions_per_day: 2
+    max_mg_per_day: 3000
+    default_duration_days: 10
+    frequency_code: "bid"
+    confidence: "reviewed"
+    review_status: "reviewed"

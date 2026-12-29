@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedOS Android Setup</title>
+  <style>
+    :root{color-scheme:light dark;font:18px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;--ink:#14232b;--paper:#fff;--canvas:#edf5f2;--brand:#006c5b;--line:#b9d1c9;--warn:#8b3c18}*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink)}main{width:min(54rem,calc(100% - 1rem));margin:auto;padding:1rem 0 4rem}header,section{padding:clamp(1.1rem,5vw,2.3rem);border:2px solid var(--line);border-radius:1rem;background:var(--paper);margin-bottom:1rem}header{background:#0d2923;color:#fff}h1{font-size:clamp(2.2rem,10vw,4.4rem);line-height:1;margin:.2rem 0}h2{color:var(--brand)}li{margin:.8rem 0}.step{display:inline-grid;width:2rem;height:2rem;place-items:center;border-radius:50%;background:var(--brand);color:#fff;font-weight:800}.warning{padding:1rem;border-left:6px solid var(--warn);background:#fff0e8;color:#54220c}.hash{display:block;overflow-wrap:anywhere;padding:.7rem;border-radius:.5rem;background:#12231e;color:#ecfff8;font:13px/1.5 ui-monospace,monospace}@media(prefers-color-scheme:dark){:root{--ink:#eaf4f0;--paper:#14241f;--canvas:#091611;--brand:#79d8c2;--line:#3a5d52}.warning{background:#3c2419;color:#ffe4d6}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p>MEDOS OFFLINE PHONE KIT</p>
+    <h1>Set up MedOS on Android</h1>
+    <p>Version {{VERSION_NAME}} ({{VERSION_CODE}}) · {{PACKAGE}}</p>
+  </header>
+
+  <section>
+    <h2><span class="step">1</span> Copy this folder to the phone</h2>
+    <ol>
+      <li>Connect the phone by USB and choose <strong>File transfer</strong> on the phone.</li>
+      <li>Copy the complete <strong>ANDROID - COPY TO PHONE</strong> folder into the phone’s <strong>Downloads</strong> folder.</li>
+      <li>Keep the original files on this SSD until MedOS opens successfully.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2><span class="step">2</span> Install or update the app</h2>
+    <ol>
+      <li>On the phone, open Files, then Downloads, then this copied folder.</li>
+      <li>Tap <strong>{{APK_FILE}}</strong>.</li>
+      <li>If Android asks, allow <strong>install unknown apps</strong> for the Files app only. Turn that permission off again after installation.</li>
+      <li>Choose <strong>Install</strong> or <strong>Update</strong>. The publisher certificate must remain the same.</li>
+    </ol>
+    <p class="warning"><strong>Protect existing work:</strong> Do not uninstall MedOS. Do not clear storage. An update installs over the existing app and preserves its private settings and progress.</p>
+  </section>
+
+  <section>
+    <h2><span class="step">3</span> Import the medical data</h2>
+    <ol>
+      <li>Open MedOS. If the setup screen appears, tap <strong>Import data (.zip)</strong>.</li>
+      <li>Choose <strong>{{DATA_FILE}}</strong> from Downloads.</li>
+      <li>Keep MedOS open and the phone connected to power while the progress indicator runs. The app replaces only the data groups carried by this ZIP.</li>
+      <li>When the library appears, open one search result to confirm setup.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Integrity details for support</h2>
+    <p>APK SHA-256</p>
+    <code class="hash">{{APK_SHA256}}</code>
+    <p>Data ZIP SHA-256</p>
+    <code class="hash">{{DATA_SHA256}}</code>
+    <p>Signing certificate SHA-256</p>
+    <code class="hash">{{CERTIFICATE_SHA256}}</code>
+    <p>These values are also stored in the adjacent <code>.sha256</code> files and <code>android-manifest.json</code>.</p>
+  </section>
+
+  <section>
+    <h2>If setup stops</h2>
+    <ul>
+      <li>Not enough space: free at least 10 GB more than the ZIP size, then retry the in-app import.</li>
+      <li>“App not installed”: keep the existing app installed and ask support to compare the signing certificate above.</li>
+      <li>Do not use “Clear storage” as a repair step. Save the exact message and reconnect this SSD to a computer for verification.</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
