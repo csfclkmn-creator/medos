@@ -1,0 +1,1 @@
+globalThis.__RSC_MANIFEST=(globalThis.__RSC_MANIFEST||{});globalThis.__RSC_MANIFEST["/api/lexi-calc/list/route"]={"moduleLoading":{"prefix":"/_next/"},"ssrModuleMapping":{},"edgeSSRModuleMapping":{},"clientModules":{},"entryCSSFiles":{"D:\\MedOS\\app\\app\\api\\lexi-calc\\list\\route":[]},"rscModuleMapping":{},"edgeRscModuleMapping":{}};

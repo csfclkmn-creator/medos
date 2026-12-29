@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:"$Sreact.suspense"
+3:I[96928,["9367","static/chunks/b536a0f1-6cf187c34ad74e1f.js","1831","static/chunks/bd904a5c-e81c0ff87b3f61ed.js","4664","static/chunks/a3cd4a83-5780dcb51cca728b.js","6413","static/chunks/f6211eb1-8691340fd92cf550.js","9510","static/chunks/72c373f8-15c348644798c095.js","7324","static/chunks/7324-fe6b83328937e93d.js","6740","static/chunks/app/anatomy/page-27ebefe7ef699c10.js"],"default"]
+4:I[90484,[],"OutletBoundary"]
+0:{"rsc":["$","$1","c",{"children":[["$","div",null,{"style":{"flex":1,"display":"flex","flexDirection":"column","height":"100%","overflow":"hidden"},"children":["$","$2",null,{"fallback":["$","div",null,{"style":{"flex":1,"width":"100%","minHeight":240,"display":"flex","alignItems":"center","justifyContent":"center","background":"var(--bg-base)"},"children":["$","div",null,{"style":{"textAlign":"center"},"children":[["$","div",null,{"className":"loader","style":{"width":30,"height":30,"margin":"0 auto 12px"}}],["$","p",null,{"style":{"fontSize":13,"color":"var(--text-muted)","letterSpacing":"0.04em"},"children":["Initialising 3D atlas","…"]}]]}]}],"children":["$","$L3",null,{}]}]}],null,["$","$L4",null,{"children":["$","$2",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"UOYBkipclc6SChmewCdc3"}
+5:null
