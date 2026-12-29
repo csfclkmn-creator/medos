@@ -1,0 +1,53 @@
+name: turso-library
+on: workflow_dispatch
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install -q pyzipper
+      - env:
+          MEDOS_PWD: ${{ secrets.MEDOS_PWD }}
+        run: |
+          cat > extract.py <<'PYEOF'
+          import io, os, sqlite3, urllib.request, pyzipper
+          URL="https://drive.usercontent.google.com/download?id=1kh2_-KnEy_ta3z6yVHX5iMiZnWj4ETF_&export=download&confirm=t"
+          SIZE=48500145987; CHUNK=16*1024*1024
+          class RF(io.RawIOBase):
+              def __init__(self): self.pos=0; self.cache={}
+              def readable(self): return True
+              def seekable(self): return True
+              def tell(self): return self.pos
+              def seek(self,o,w=io.SEEK_SET):
+                  self.pos=o if w==io.SEEK_SET else self.pos+o if w==io.SEEK_CUR else SIZE+o; return self.pos
+              def _c(self,i):
+                  if i not in self.cache:
+                      s=i*CHUNK; e=min(SIZE,s+CHUNK)-1
+                      r=urllib.request.Request(URL,headers={"User-Agent":"Mozilla/5.0","Range":f"bytes={s}-{e}"})
+                      self.cache[i]=urllib.request.urlopen(r,timeout=180).read()
+                      if len(self.cache)>6: self.cache.pop(next(iter(self.cache)))
+                  return self.cache[i]
+              def read(self,n=-1):
+                  if n is None or n<0: n=SIZE-self.pos
+                  n=min(n,SIZE-self.pos); out=bytearray()
+                  while n>0:
+                      d=self._c(self.pos//CHUNK); w=self.pos%CHUNK; t=min(n,len(d)-w)
+                      out+=d[w:w+t]; self.pos+=t; n-=t
+                  return bytes(out)
+          name=".medos-payload/desktop-external/data/uworldstep1library-March-2026/uworldstep1library-March-2026.db"
+          zf=pyzipper.AESZipFile(RF())
+          raw=zf.read(name,pwd=os.environ["MEDOS_PWD"].encode())
+          open("library.db","wb").write(raw)
+          print("extracted",len(raw))
+          c=sqlite3.connect("library.db")
+          print(c.execute("PRAGMA page_size").fetchone(),c.execute("PRAGMA journal_mode='wal'").fetchone())
+          c.execute("PRAGMA wal_checkpoint(truncate)"); c.close()
+          PYEOF
+          python3 extract.py
+      - env:
+          TURSO_DB_TOKEN: ${{ secrets.TURSO_DB_TOKEN }}
+        run: |
+          curl -sS -X POST "https://uworld-step1-library-ambtion102.turso.io/v1/upload" \
+            -H "Authorization: Bearer $TURSO_DB_TOKEN" \
+            -H "Content-Type: application/octet-stream" \
+            --data-binary @library.db
+          echo
