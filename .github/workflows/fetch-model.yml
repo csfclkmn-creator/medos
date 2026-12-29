@@ -15,6 +15,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git lfs install
+          git lfs track "*.node" "*.dll" ".medos-payload/mac-tools/*/node/bin/node"
+          git add .gitattributes
+          git commit -m "Track large binaries with Git LFS" || true
+          git push
           for part in "app/node_modules/" "tools/" ".medos-payload/mac-tools/"; do
             echo "=== $part"
             python3 .github/fetch_model.py "$part"
