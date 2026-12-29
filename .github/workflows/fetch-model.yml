@@ -1,0 +1,31 @@
+name: Fetch runtimes
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyzipper
+      - name: Extract and push each part
+        env:
+          MEDOS_PWD: ${{ secrets.MEDOS_PWD }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git lfs install
+          git lfs track "*.node" "*.dll" ".medos-payload/mac-tools/*/node/bin/node"
+          git add .gitattributes
+          git commit -m "Track large binaries with Git LFS" || true
+          git push
+          for part in "app/backend/"; do
+            echo "=== $part"
+            python3 .github/fetch_model.py "$part"
+            git add -f "$part"
+            git commit -m "Add $part"
+            git push
+            git gc --prune=now -q || true
+            df -h . | tail -1
+          done
